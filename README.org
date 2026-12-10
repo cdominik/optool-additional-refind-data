@@ -23,6 +23,7 @@ materials included in =optool= have been prepared here, but some have.
 
 ** Directories for specific publications
 - Curtis2005-water-ice-temp-series
+- Demyk2022-amorphous-silicates-temp-series
 - Hudgins1993-ices-and-mixes
 - Jones2012-HAC-band-series
 - Khare1984-tholins

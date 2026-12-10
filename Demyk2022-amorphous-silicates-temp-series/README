@@ -1,0 +1,138 @@
+Optical constants of amorphous silicate dust analogues at 10, 100, 200
+and 300 K, from Demyk et al. 2022, A&A 666, A192.
+
+File names
+
+  KEY-T<temperature>K-Demyk2022.lnk, for example pyr-mg90-e10-T010K-Demyk2022.lnk
+
+The key is a composition prefix followed by the sample label used in
+the paper (x35 ... e40r).  Where the stoichiometry is that of a
+pyroxene, the prefix follows the optool convention pyr-mgXX with
+XX = 100*Mg/(Mg+Fe).  x35 and x40 lie between pyroxene and olivine
+(Mg/Si = 1.86 and 1.5) and get the neutral prefix "sil".  An "r" at the
+end of the label marks the samples with partly reduced iron.
+
+Samples (Table 1 of the paper)
+
+  key              composition               type     rho[g/cm^3]  measured to [micron]
+  sil-x35          0.65 MgO - 0.35 SiO2      glass    2.7          1000
+  sil-x40          0.60 MgO - 0.40 SiO2      glass    2.7          1000 (300K), 500 (<=100K)
+  pyr-mg100-x50a   0.5 MgO - 0.5 SiO2        glass    2.7          750
+  pyr-mg100-x50b   0.5 MgO - 0.5 SiO2        glass    2.7          750 (300K), 850 (100K), 1000 (10K)
+  pyr-mg90-e10     Mg0.9Fe0.1SiO3, Fe3+      sol-gel  2.8          650
+  pyr-mg80-e20     Mg0.8Fe0.2SiO3, Fe3+      sol-gel  2.9          1000
+  pyr-mg70-e30     Mg0.7Fe0.3SiO3, Fe3+      sol-gel  3.0          650
+  pyr-mg60-e40     Mg0.6Fe0.4SiO3, Fe3+      sol-gel  3.1          750
+  pyr-mg90-e10r    as e10, Fe partly reduced sol-gel  2.8          800
+  pyr-mg80-e20r    as e20, Fe partly reduced sol-gel  2.9          800
+  pyr-mg70-e30r    as e30, Fe partly reduced sol-gel  3.0          900
+  pyr-mg60-e40r    as e40, Fe partly reduced sol-gel  3.1          850
+
+Note that pyr-mg70-e30 etc. are different materials from the Dorschner
+et al. 1995 glasses built into optool under the keys pyr-mg70 etc.
+
+x50a and x50b have the same mean composition but a different structure
+at the nanometer scale.
+
+Things to know before using these files
+
+- All files run from 0.024 micron to 10 cm, but only 5 micron to the
+  limit in the table is measured.  The rest was extrapolated by the
+  authors: k from Scott & Duley 1996 in the UV and Jaeger et al. 2003
+  at 0.2-5.6 micron, a power law at long wavelengths, and n from
+  Kramers-Kronig.
+- The densities are values the authors adopted for similar materials,
+  they were not measured on these samples.
+- n and k were derived from measured mass absorption coefficients
+  assuming prolate spheroids in the Rayleigh limit, axis ratio 1.5 for
+  the glasses and 2 for the sol-gel samples.  Computing opacities with
+  a different shape model (for example DHS in optool) will not return
+  exactly the measured opacities.
+- The far-infrared/mm behavior differs strongly between samples.  At
+  1 mm and 10 K, k is 0.009 for x35 but 0.33 for x40 and 0.24 for e20r
+  (for x40 at low temperature, 1 mm is in the extrapolated range).
+- The paper also has 30 K data for the Fe-bearing samples.  These are
+  not in the SSHADE export used here.
+
+Where the data comes from
+
+Papers:
+
+  Optical constants, all samples:
+    Demyk et al. 2022, A&A 666, A192   https://doi.org/10.1051/0004-6361/202243815
+  Measurements (mass absorption coefficients), Mg-rich glasses x35 - x50b:
+    Demyk et al. 2017, A&A 600, A123   https://doi.org/10.1051/0004-6361/201629711
+  Measurements (mass absorption coefficients), Fe-bearing samples e10 - e40r:
+    Demyk et al. 2017, A&A 606, A50    https://doi.org/10.1051/0004-6361/201730944
+
+The optical constants and the measured mass absorption coefficients
+are accessible via the STOPCODA database of SSHADE,
+https://www.sshade.eu/db/stopcoda (https://doi.org/10.26302/SSHADE/STOPCODA).
+The optical constants were downloaded from there (login required) as
+three experiment exports:
+
+  https://doi.org/10.26302/SSHADE/EXPERIMENT_KD_20220331      x35 x40 x50a x50b
+  https://doi.org/10.26302/SSHADE/EXPERIMENT_KD_20220525      e10 e20 e30 e40
+  https://doi.org/10.26302/SSHADE/EXPERIMENT_KD_20220525_002  e10r e20r e30r e40r
+
+The corresponding measured mass absorption coefficients are
+
+  https://doi.org/10.26302/SSHADE/EXPERIMENT_KD_20170711      x35 x40 x50a x50b
+  https://doi.org/10.26302/SSHADE/EXPERIMENT_KD_20170822      e10 e20 e30 e40
+  https://doi.org/10.26302/SSHADE/EXPERIMENT_KD_20170823      e10r e20r e30r e40r
+
+The SSHADE data policy asks that any use cites SSHADE, the DOI of the
+experiment the data is from, and the papers.  The header of each lnk
+file lists the DOIs that apply to it.
+
+Directory DATA
+
+  EXPERIMENT_KD_2022*.zip   the three SSHADE exports with the optical
+                            constants, as downloaded
+  aa43815-22.pdf            Demyk et al. 2022 (open access, CC BY 4.0)
+  convert.py                SSHADE export -> lnk files
+  demyk_interpolate.py      temperature interpolation, Appendix C
+  plot_interpolated.py      plots all curves in interpolated/
+
+Conversion
+
+$ cd DATA; for z in EXPERIMENT_KD_2022*.zip; do
+    mkdir -p unpacked/${z%.zip}; unzip -q $z -d unpacked/${z%.zip}; done; cd ..
+$ python3 DATA/convert.py DATA/unpacked/EXPERIMENT_KD_2022* -o .
+
+produced the 48 files in this directory.  n and k are copied verbatim,
+the error columns of the SSHADE files are dropped.
+
+Directory interpolated: temperatures from 10 to 300 K in steps of 5 K
+
+$ python3 DATA/demyk_interpolate.py -o interpolated
+
+produced the 708 files in interpolated/, 59 temperatures for each of
+the 12 samples, with the same file names as above.
+
+- At 10, 100, 200 and 300 K the files are copies of the measured files
+  in this directory.
+- The other 660 files are computed with the polynomial interpolation
+  formulae of Appendix C of the paper (Eqs. C.1-C.7, Tables C.1-C.4).
+  Their header says INTERPOLATED.
+- The temperature dependence is only at 80 micron and longer.  Below
+  80 micron the interpolated files contain the 10 K data.
+- The paper states the formulae up to 10 mm.  From 10 mm to 10 cm the
+  same long-wavelength expressions are continued (power law for k,
+  constant n).  This is how the authors extrapolated the measured
+  files: there, k beyond 10 mm is a power law with the slope of
+  Table C.2 and n is constant.
+- Accuracy: at the four measured temperatures the formulae reproduce
+  the measured files to within about 4% in n and 18% in k (80 micron
+  to 10 cm), consistent with what the paper quotes.  Check with
+  $ python3 DATA/demyk_interpolate.py --validate
+- Consequences: n and k can have a step at 80 micron (k up to 17%),
+  and there is a step in temperature between a measured file and its
+  5 K neighbours (typically a few percent, up to 26% in k).  k is not
+  always monotonic in temperature (dips up to 7%).  The formulae are
+  polynomial fits, not a physical model; the paper advises caution far
+  from, and in narrow ranges around, the measured temperatures.
+- Two misprints in the paper's tables were resolved by comparison with
+  the data: Table C.3, E10 ("4.65902e-06 - 9.87335e-10" read as
+  4.65902e-06, -9.87335e-10) and Table C.2, X35 ("1.39624e-0 9" read
+  as 1.39624e-09).
