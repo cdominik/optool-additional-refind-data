@@ -3,13 +3,12 @@
 
 * IMPORTANT: Cite the original data sources
 
-*If you use any data from this repository, you are required to cite
-the original sources of that data: the papers in which the data were
-measured and published and, where given, the DOI of the dataset or
-database it was obtained from.*
+*If you use any data from this repository, you are required to cite the original sources of that data*:
+the papers in which the data were measured and published and, where
+given, the DOI of the dataset or database it was obtained from.
 
-*Citing optool or this repository is not a substitute for citing the
-laboratory work.*  The references and DOIs are given in the header of
+Citing optool or this repository is not a substitute for citing the
+laboratory work.  The references and DOIs are given in the header of
 each lnk file and in the README of the corresponding directory, and
 BibTeX entries for the papers are collected in =bib.bib=.
 
