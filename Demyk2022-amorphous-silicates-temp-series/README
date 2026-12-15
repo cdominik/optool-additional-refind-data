@@ -110,11 +110,15 @@ $ python3 DATA/demyk_interpolate.py -o interpolated
 produced the 708 files in interpolated/, 59 temperatures for each of
 the 12 samples, with the same file names as above.
 
-- At 10, 100, 200 and 300 K the files are copies of the measured files
-  in this directory.
-- The other 660 files are computed with the polynomial interpolation
+- All 708 files are computed with the polynomial interpolation
   formulae of Appendix C of the paper (Eqs. C.1-C.7, Tables C.1-C.4).
   Their header says INTERPOLATED.
+- This includes the files at 10, 100, 200 and 300 K.  They are the
+  formulae evaluated at those temperatures and differ from the
+  measured files in the directory above by the fit error (see
+  Accuracy).  For the measured data, use the files in the directory
+  above.  (--copy-measured makes the program copy the measured files
+  at those four temperatures instead.)
 - The temperature dependence is only at 80 micron and longer.  Below
   80 micron the interpolated files contain the 10 K data.
 - The paper states the formulae up to 10 mm.  From 10 mm to 10 cm the
@@ -126,10 +130,8 @@ the 12 samples, with the same file names as above.
   the measured files to within about 4% in n and 18% in k (80 micron
   to 10 cm), consistent with what the paper quotes.  Check with
   $ python3 DATA/demyk_interpolate.py --validate
-- Consequences: n and k can have a step at 80 micron (k up to 17%),
-  and there is a step in temperature between a measured file and its
-  5 K neighbours (typically a few percent, up to 26% in k).  k is not
-  always monotonic in temperature (dips up to 7%).  The formulae are
+- Consequences: n and k can have a step at 80 micron (k up to 17%).
+  k is not always monotonic in temperature (dips up to 7%).  The formulae are
   polynomial fits, not a physical model; the paper advises caution far
   from, and in narrow ranges around, the measured temperatures.
 - Two misprints in the paper's tables were resolved by comparison with

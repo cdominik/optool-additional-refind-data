@@ -16,9 +16,10 @@ power law whose slope equals sum_j B_j T^j to within 0.02, and n is constant.
 Continued to 10 cm, the formulae agree with the measured files to 1.2% in n
 and 18% in k (the same offsets as below 10 mm).
 
-At the measured temperatures 10, 100, 200 and 300 K, the output file is a
-verbatim copy of the measured-temperature file, not the interpolation.
-Use --fit-everywhere to write the interpolation at those temperatures too.
+All output files are interpolations, also at the measured temperatures 10,
+100, 200 and 300 K, where they differ from the measured-temperature files by
+the fit error (see --validate).  With --copy-measured, the files at those
+four temperatures are verbatim copies of the measured files instead.
 
 Usage (from the directory above DATA):
   python3 DATA/demyk_interpolate.py --validate          compare with the 10/100/200/300 K files
@@ -313,7 +314,7 @@ def validate(lnkdir):
                   f"   k: {med(rk):.3f} [{min(rk):.3f}, {max(rk):.3f}]")
 
 
-def write(lnkdir, outdir, temps, fit_everywhere=False):
+def write(lnkdir, outdir, temps, copy_measured=False):
     os.makedirs(outdir, exist_ok=True)
     nfiles = ncopied = 0
     for s in SAMPLES:
@@ -327,7 +328,7 @@ def write(lnkdir, outdir, temps, fit_everywhere=False):
                 sys.exit(f"temperature {T} outside 10-300 K")
             tname = f"{T:03.0f}" if float(T).is_integer() else f"{T:05.1f}"
             out = os.path.join(outdir, f"{key(s)}-T{tname}K-Demyk2022.lnk")
-            if T in MEASURED and not fit_everywhere:
+            if T in MEASURED and copy_measured:
                 with open(os.path.join(lnkdir, os.path.basename(out))) as fi, open(out, "w") as fo:
                     fo.write(fi.read())
                 nfiles += 1; ncopied += 1
@@ -345,12 +346,15 @@ def write(lnkdir, outdir, temps, fit_everywhere=False):
                 f.write("# discontinuous at 80 micron.  From 10 mm to 10 cm the long-wavelength\n")
                 f.write("# expressions (power law for k, Eq. C.2; Eqs. C.4/C.5 for n) are\n")
                 f.write("# continued, as in the authors' extrapolation of the measured files.\n")
+                if T in MEASURED:
+                    f.write("# NOTE: measured data exist at this temperature.  This file is the\n")
+                    f.write("# interpolation formula evaluated at that temperature, not the data.\n")
                 f.write("#\n" + refs + "#\n")
                 f.write(f"# Name:        Amorphous silicate {s}\n")
                 f.write(keep["Class:"] + keep["State:"] + keep["Formula:"])
                 f.write(f"# Temperature: {T:g}\n")
-                f.write("# ADS-link:    https://ui.adsabs.harvard.edu/abs/2022A&A...666A.192D\n")
-                f.write("# BibTeX-key:  2022A&A...666A.192D\n#\n")
+                f.write("".join(l for l in head if l.startswith("# ADS-link:")))
+                f.write("".join(l for l in head if l.startswith("# BibTeX-key:")) + "#\n")
                 f.write("# lam[micron]   n   k\n")
                 f.write(f"{len(grid)}  {rho}\n")
                 for lam, n, k in grid:
@@ -367,13 +371,13 @@ if __name__ == "__main__":
     ap.add_argument("--lnk", default=os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
     ap.add_argument("--validate", action="store_true")
     ap.add_argument("-o", "--outdir")
-    ap.add_argument("--fit-everywhere", action="store_true",
-                    help="write the interpolation also at 10, 100, 200, 300 K")
+    ap.add_argument("--copy-measured", action="store_true",
+                    help="at 10, 100, 200, 300 K copy the measured files instead of interpolating")
     ap.add_argument("--temps", type=float, nargs="+", default=[float(t) for t in range(10, 301, 5)])
     a = ap.parse_args()
     if a.validate:
         validate(a.lnk)
     if a.outdir:
-        write(a.lnk, a.outdir, a.temps, a.fit_everywhere)
+        write(a.lnk, a.outdir, a.temps, a.copy_measured)
     if not (a.validate or a.outdir):
         ap.print_help()

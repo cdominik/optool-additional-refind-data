@@ -142,8 +142,13 @@ def main():
                 f.write(f"# State:       amorphous ({'glass' if sample[0] == 'X' else 'sol-gel'})\n")
                 f.write(f"# Formula:     {FORMULA[sample.rstrip('R')]}\n")
                 f.write(f"# Temperature: {T}\n")
-                f.write("# ADS-link:    https://ui.adsabs.harvard.edu/abs/2022A&A...666A.192D\n")
-                f.write("# BibTeX-key:  2022A&A...666A.192D\n")
+                # optical constants paper, and the paper describing the measurements
+                keys = ["2022A&A...666A.192D",
+                        "2017A&A...600A.123D" if sample[0] == "X" else "2017A&A...606A..50D"]
+                for k in keys:
+                    f.write(f"# ADS-link:    https://ui.adsabs.harvard.edu/abs/{k}\n")
+                for k in keys:
+                    f.write(f"# BibTeX-key:  {k}\n")
                 f.write("#\n")
                 f.write("# lam[micron]   n   k\n")
                 f.write(f"{len(rows)}  {rho}\n")
