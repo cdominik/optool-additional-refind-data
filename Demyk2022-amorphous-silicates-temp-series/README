@@ -92,7 +92,7 @@ Directory DATA
   aa43815-22.pdf            Demyk et al. 2022 (open access, CC BY 4.0)
   convert.py                SSHADE export -> lnk files
   demyk_interpolate.py      temperature interpolation, Appendix C
-  plot_interpolated.py      plots all curves in interpolated/
+  plot_interpolated.py      plots all curves in interpolated/, if you made them
 
 Conversion
 
@@ -103,22 +103,28 @@ $ python3 DATA/convert.py DATA/unpacked/EXPERIMENT_KD_2022* -o .
 produced the 48 files in this directory.  n and k are copied verbatim,
 the error columns of the SSHADE files are dropped.
 
-Directory interpolated: temperatures from 10 to 300 K in steps of 5 K
+Other temperatures: interpolation
 
-$ python3 DATA/demyk_interpolate.py -o interpolated
+The paper gives formulae to interpolate n and k to any temperature
+between 10 and 300 K (Appendix C, Eqs. C.1-C.7, Tables C.1-C.4).  The
+files for this are not part of the repository, make the ones you need
+with
 
-produced the 708 files in interpolated/, 59 temperatures for each of
-the 12 samples, with the same file names as above.
+$ python3 DATA/demyk_interpolate.py -o interpolated --temps 45 77.5
 
-- All 708 files are computed with the polynomial interpolation
-  formulae of Appendix C of the paper (Eqs. C.1-C.7, Tables C.1-C.4).
-  Their header says INTERPOLATED.
-- This includes the files at 10, 100, 200 and 300 K.  They are the
+This writes one file for each of the 12 samples and each temperature
+into the directory interpolated, with names like
+pyr-mg70-e30-T045K-Demyk2022.lnk.  Use them in optool with their path.
+Without --temps, the temperatures are 10 to 300 K in steps of 5 K,
+which makes 708 files and 74 MB.  Git ignores the directory
+interpolated.
+
+- The header of these files says INTERPOLATED.
+- This is also so at 10, 100, 200 and 300 K.  There, the files are the
   formulae evaluated at those temperatures and differ from the
-  measured files in the directory above by the fit error (see
-  Accuracy).  For the measured data, use the files in the directory
-  above.  (--copy-measured makes the program copy the measured files
-  at those four temperatures instead.)
+  measured files by the fit error (see Accuracy).  For the measured
+  data, use the files in this directory.  (--copy-measured makes the
+  program copy the measured files at those four temperatures instead.)
 - The temperature dependence is only at 80 micron and longer.  Below
   80 micron the interpolated files contain the 10 K data.
 - The paper states the formulae up to 10 mm.  From 10 mm to 10 cm the

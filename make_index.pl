@@ -21,8 +21,6 @@
 #     pyr-mg70-e30-T100K-Demyk2022.lnk    ->  demyk2022-pyr-mg70-e30-T100K
 #     Calcite-Epara-T300K-Posch2007.lnk   ->  posch2007-calcite-epara-T300K
 #     co:ch4=20:1-T010K-Hudgins1993.lnk   ->  hudgins1993-co+ch4-20_1-T010K
-#     interpolated/sil-x35-T105K-Demyk2022.lnk
-#                                         ->  demyk2022-interp-sil-x35-T105K
 #
 # The rules are:
 # - Everything is lower case, only the temperature is written as T010K.
@@ -31,35 +29,27 @@
 #   file names are word separators for the completion in bash, and
 #   they are awkward in a URL.
 #
-# - Files in a directory listed in %dirtag below get a tag after the
-#   paper.  This is for files that are not measured data, but computed
-#   from it, and that have the same names as the files with the data.
 #
-# Directories with names starting in AA_ are not published.  When the
-# same file name occurs several times in a directory tree, the files
-# must be identical, and the one highest up in the tree is listed.
+# Only files that are tracked by git are listed, so files that you
+# have made for yourself, for example with demyk_interpolate.py, do
+# not get into the index.  Directories with names starting in AA_ are
+# not published.  When the same file name occurs several times, the
+# files must be identical, and the one highest up in the tree is
+# listed.
 
 use strict;
 use warnings;
-use File::Find;
 use File::Compare;
 
 my $indexfile = "lnk_index.txt";
-
-# Directories whose files get a tag in the key, after the paper
-my %dirtag = ("interpolated" => "interp");
 my $dryrun    = (@ARGV and $ARGV[0] eq "-n");
 
 die "Run this in the top directory of the data repository\n"
   unless -e "bib.bib" and -d "AA_INGESTED";
 
 # Find the lnk files
-my @files;
-find({ no_chdir => 1,
-       wanted   => sub {
-         if (-d and m{^\./(AA_|\.git$)}) { $File::Find::prune = 1; return }
-         push @files, substr($_,2) if -f and /\.lnk$/;
-       }}, ".");
+my @files = grep { not /^AA_/ and -f } split /\0/, `git ls-files -z -- '*.lnk'`;
+die "Cannot get the list of files from git\n" if $? != 0 or not @files;
 
 # Files higher up in the tree first, then by name
 @files = sort { ($a =~ tr{/}{}) <=> ($b =~ tr{/}{}) or $a cmp $b } @files;
@@ -121,8 +111,7 @@ sub file2key {
   $mat = lc $mat;
   # Temperature, also for the few files that have 010K instead of T010K
   $mat =~ s/(^|-)t?([0-9]+)k(?=-|$)/$1T$2K/g;
-  my @tags = map { exists $dirtag{$_} ? $dirtag{$_} : () } split m{/}, $_[0];
-  my $key  = join("-", lc($paper), @tags, $mat);
+  my $key = lc($paper) . "-" . $mat;
   return undef unless $key =~ /^[-+_.a-zA-Z0-9]+$/;
   return $key;
 }
