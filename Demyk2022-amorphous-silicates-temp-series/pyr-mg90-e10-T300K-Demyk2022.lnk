@@ -23,7 +23,7 @@
 # Converted with convert.py; n and k are copied verbatim, the error
 # columns of the SSHADE files are dropped.
 #
-# Name:        Amorphous silicate E10
+# Name:        Amorphous silicate E10 300 K
 # Class:       Silicates
 # State:       amorphous (sol-gel)
 # Formula:     Mg_{0.9}Fe_{0.1}SiO_{3}

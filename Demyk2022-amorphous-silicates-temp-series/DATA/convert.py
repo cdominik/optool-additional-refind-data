@@ -137,7 +137,7 @@ def main():
                 f.write("# Converted with convert.py; n and k are copied verbatim, the error\n")
                 f.write("# columns of the SSHADE files are dropped.\n")
                 f.write("#\n")
-                f.write(f"# Name:        Amorphous silicate {sample}\n")
+                f.write(f"# Name:        Amorphous silicate {sample} {T} K\n")
                 f.write("# Class:       Silicates\n")
                 f.write(f"# State:       amorphous ({'glass' if sample[0] == 'X' else 'sol-gel'})\n")
                 f.write(f"# Formula:     {FORMULA[sample.rstrip('R')]}\n")

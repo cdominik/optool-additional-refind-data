@@ -350,7 +350,7 @@ def write(lnkdir, outdir, temps, copy_measured=False):
                     f.write("# NOTE: measured data exist at this temperature.  This file is the\n")
                     f.write("# interpolation formula evaluated at that temperature, not the data.\n")
                 f.write("#\n" + refs + "#\n")
-                f.write(f"# Name:        Amorphous silicate {s}\n")
+                f.write(f"# Name:        Amorphous silicate {s} {T:g} K (interpolated)\n")
                 f.write(keep["Class:"] + keep["State:"] + keep["Formula:"])
                 f.write(f"# Temperature: {T:g}\n")
                 f.write("".join(l for l in head if l.startswith("# ADS-link:")))
