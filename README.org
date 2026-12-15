@@ -7,10 +7,10 @@
 the papers in which the data were measured and published and, where
 given, the DOI of the dataset or database it was obtained from.
 
-Citing optool or this repository is not a substitute for citing the
-laboratory work.  The references and DOIs are given in the header of
-each lnk file and in the README of the corresponding directory, and
-BibTeX entries for the papers are collected in =bib.bib=.
+*Citing optool or this repository is not a substitute for citing the laboratory work.*
+The references and DOIs are given in the header of each lnk file and
+in the README of the corresponding directory, and BibTeX entries for
+the papers are collected in =bib.bib=.
 
 This repository contains refractive index datasets from the literature
 that have been prepared for use with [[https://github.com/cdominik/optool][optool]].  Often, authors choose
