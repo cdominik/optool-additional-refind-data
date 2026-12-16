@@ -3,14 +3,18 @@
 # extracted from file 8
 # 
 # Name:        OCS   at T =  10 K
+# Class:       Ices
 # State:       ?
 # Formula:     OCS
 # Temperature: 10
 # ADS-link:    https://ui.adsabs.harvard.edu/abs/1993ApJS...86..713H
 # BibTeX-key:  1993ApJS...86..713H
 #
+# The density of OCS ice is not known.  The value 1.0 is the one that
+# Hudgins et al. assume for all their ices.
+#
 # First line is N_lam and rho [g/cm^3], other lines are: lambda[um] n k
-  2592  ocs
+  2592  1.0
  3.12578 1.2252 0.0010214
  3.12676 1.2258 0.0010602
  3.12774 1.226 1e-06

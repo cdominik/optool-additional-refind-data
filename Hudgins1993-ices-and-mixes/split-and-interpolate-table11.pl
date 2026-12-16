@@ -50,6 +50,7 @@ foreach $temp ("10","20","30","50","70") {
   print  FH "# extracted from file table11.dat\n";
   print  FH "# \n";
   printf FH "# Name:        CO2:CH4=20:1 at T = %3d K\n",$temp;
+  print  FH "# Class:       Ices\n";
   print  FH "# State:       ?\n";
   print  FH "# Temperature: $temp\n";
   print  FH "# Formula:     CO2:CH4=20:1\n";

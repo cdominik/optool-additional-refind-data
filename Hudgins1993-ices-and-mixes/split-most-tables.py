@@ -29,7 +29,7 @@ def split():
         "table5": "0.92",
         "table6": "0.47",
         "table7": "1.6",
-        "table8": "ocs",
+        "table8": "1.0",   # not known; Hudgins et al. assume 1 g/cm^3 for all ices
         "table9": "0.81",
         "table10": "0.81",
         # "table11": "1.6",
@@ -97,12 +97,17 @@ def split():
             wfile.write('# extracted from file ' + file[5:] + '\n')
             wfile.write('# \n')
             wfile.write('# Name:        '  + mmu + '   at T = %3d K' % t[i,0] + '\n')
+            wfile.write('# Class:       Ices\n')
             wfile.write('# State:       ?\n')
             wfile.write('# Formula:     ' + mmu + '\n')
             wfile.write('# Temperature: %d' % t[i,0] + '\n')
             wfile.write('# ADS-link:    https://ui.adsabs.harvard.edu/abs/1993ApJS...86..713H\n')
             wfile.write('# BibTeX-key:  1993ApJS...86..713H\n')
             wfile.write('#\n')
+            if name == 'table8':
+                wfile.write('# The density of OCS ice is not known.  The value 1.0 is the one that\n')
+                wfile.write('# Hudgins et al. assume for all their ices.\n')
+                wfile.write('#\n')
             wfile.write('# First line is N_lam and rho [g/cm^3], other lines are: lambda[um] n k\n')
             wfile.write('  %d  %s\n' % (len(t[i,1]),rho[name]) )
             for il in range(len(t[i,1]),0,-1):
