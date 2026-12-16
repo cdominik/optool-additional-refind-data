@@ -30,6 +30,12 @@
 #   they are awkward in a URL.
 #
 #
+# The third column of the index is a version of the file, the first
+# 12 characters of the hash that git has for its content.  With it,
+# "optool -update-data" finds out which of the files that someone has
+# downloaded earlier have changed, and gets these again.  So run this
+# script also after changing the content of an lnk file.
+#
 # Only files that are tracked by git are listed, so files that you
 # have made for yourself, for example with demyk_interpolate.py, do
 # not get into the index.  Directories with names starting in AA_ are
@@ -81,8 +87,8 @@ foreach (@keys) { $width = length if length > $width }
 
 my $index = "# Index of the lnk files in optool-additional-refind-data\n"
           . "# Written by make_index.pl, do not edit.\n"
-          . "# KEY  PATH\n";
-$index .= sprintf("%-${width}s  %s\n",$_,$path{$_}) foreach @keys;
+          . "# KEY  PATH  VERSION\n";
+$index .= sprintf("%-${width}s  %s  %s\n",$_,$path{$_},version($path{$_})) foreach @keys;
 
 if ($dryrun) {
   print $index;
@@ -114,6 +120,18 @@ sub file2key {
   my $key = lc($paper) . "-" . $mat;
   return undef unless $key =~ /^[-+_.a-zA-Z0-9]+$/;
   return $key;
+}
+
+sub version {
+  # The version of a file: the start of the hash that git computes
+  # for its content, as it is in the working directory.
+  my $file = shift;
+  open(my $git,"-|","git","hash-object","--",$file) or die "Cannot run git: $!\n";
+  my $hash = <$git>;
+  close $git;
+  die "Cannot get the hash of $file from git\n"
+    unless defined $hash and $hash =~ /^([0-9a-f]{12})[0-9a-f]+$/;
+  return $1;
 }
 
 sub natkey {
