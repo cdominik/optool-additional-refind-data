@@ -177,7 +177,7 @@ posch2007-dolomite-eperp-T100K                 Posch2007-carbonates/Axis_specifi
 posch2007-dolomite-eperp-T200K                 Posch2007-carbonates/Axis_specific/Dolomite-Eperp-T200K-Posch2007.lnk
 posch2007-dolomite-eperp-T300K                 Posch2007-carbonates/Axis_specific/Dolomite-Eperp-T300K-Posch2007.lnk
 querry1987-illite                              Querry1987-phyllosilicates/Illite-Querry1987.lnk
-querry1987-koalinite                           Querry1987-phyllosilicates/Koalinite-Querry1987.lnk
+querry1987-kaolinite                           Querry1987-phyllosilicates/Kaolinite-Querry1987.lnk
 querry1987-montmorillonite                     Querry1987-phyllosilicates/Montmorillonite-Querry1987.lnk
 suto2006-for-c-T050K                           Suto2006-forsterite-temp-series/for-c-T050K-Suto2006.lnk
 suto2006-for-c-T050K-b1u                       Suto2006-forsterite-temp-series/data/for-c-T050K-B1u-Suto2006.lnk
